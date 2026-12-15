@@ -79,7 +79,7 @@ export function ProjectModal({
           <ul className="mt-3 space-y-2">
             {project.features.map((feature) => (
               <li className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-300" key={feature}>
-                <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-cyan-400" />
+                <CheckCircle2 aria-hidden="true" size={15} className="mt-0.5 shrink-0 text-cyan-400" />
                 <span>{feature}</span>
               </li>
             ))}
