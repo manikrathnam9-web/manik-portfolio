@@ -4,6 +4,15 @@ export type ProjectCategory =
   | "AI & Agents"
   | "Data Analytics";
 
+export type LocalRunGuide = {
+  prerequisites: string[];
+  setupCommands: string[];
+  launchCommand: string;
+  localUrl: string;
+  httpsNote: string;
+  troubleshooting: string[];
+};
+
 export type Project = {
   id: string;
   number: string;
@@ -16,6 +25,7 @@ export type Project = {
   technologies: string[];
   demoUrl: string;
   demoNote?: string;
+  localRunGuide?: LocalRunGuide;
   repositoryUrl: string;
   visualType: "face" | "churn" | "sky" | "f1" | "chief" | "fakenews";
   highlight?: string;
@@ -90,7 +100,28 @@ export const portfolio = {
         "HTTPS",
       ],
       demoUrl: "",
-      demoNote: "Locally runnable demonstration (Docker + Nginx HTTPS & native webcam; real campus CCTV access pending)",
+      demoNote: "Public Cloud Demo: Pending cloud hosting authorization (ready via render.yaml); use Run Locally for live webcam & RTSP execution.",
+      localRunGuide: {
+        prerequisites: [
+          "Windows 10 / Windows 11 (64-bit) with Python 3.11 or 3.13 in PATH",
+          "Built-in laptop webcam, external USB camera, or authorized IP/RTSP stream",
+          "Standard CPU (no GPU required; ~300 MB for InsightFace buffalo_l on first run)",
+        ],
+        setupCommands: [
+          "git clone https://github.com/manikrathnam9-web/Face-Verification-Based-Attendance-Management-System.git",
+          "cd Face-Verification-Based-Attendance-Management-System",
+          ".\\setup_project.bat",
+        ],
+        launchCommand: ".\\start_project.bat\n# Or directly:\n.\\.venv\\Scripts\\python.exe main.py --dashboard --https",
+        localUrl: "https://localhost:8501",
+        httpsNote:
+          "Local HTTPS uses a self-signed certificate in certs/. Click Advanced -> Proceed to localhost (unsafe) in Chrome or Edge.",
+        troubleshooting: [
+          "Close Teams, Zoom, or Windows Camera if built-in webcam Index 0 appears busy.",
+          "Enable Windows Settings -> Privacy & security -> Camera -> Let desktop apps access your camera.",
+          "Press Ctrl+C in the terminal after stopping cameras to shut down cleanly.",
+        ],
+      },
       repositoryUrl: "https://github.com/manikrathnam9-web/Face-Verification-Based-Attendance-Management-System",
       visualType: "face",
     },

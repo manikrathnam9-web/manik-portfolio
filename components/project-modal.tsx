@@ -1,15 +1,17 @@
 "use client";
 
-import { ArrowUpRight, CheckCircle2, Github, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Clock, Github, Terminal, X } from "lucide-react";
 import { useEffect } from "react";
 import type { Project } from "@/data/portfolio";
 
 export function ProjectModal({
   project,
   onClose,
+  onOpenLocalGuide,
 }: {
   project: Project | null;
   onClose: () => void;
+  onOpenLocalGuide?: (project: Project) => void;
 }) {
   useEffect(() => {
     if (!project) return;
@@ -113,13 +115,28 @@ export function ProjectModal({
             </span>
           )}
 
+          {project.localRunGuide && onOpenLocalGuide && (
+            <button
+              className="btn-secondary cursor-pointer"
+              onClick={() => {
+                onClose();
+                onOpenLocalGuide(project);
+              }}
+              type="button"
+            >
+              <Terminal size={15} />
+              <span>Run Locally</span>
+            </button>
+          )}
+
           {project.demoUrl ? (
             <a className="btn-secondary" href={project.demoUrl} rel="noreferrer" target="_blank">
               <span>Live Demo</span>
               <ArrowUpRight size={15} />
             </a>
           ) : project.demoNote ? (
-            <span className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-4 py-2.5 text-xs text-cyan-200">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 px-4 py-2.5 text-xs text-amber-200">
+              <Clock size={14} />
               <span>{project.demoNote}</span>
             </span>
           ) : null}

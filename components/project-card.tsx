@@ -1,15 +1,17 @@
 "use client";
 
-import { ArrowUpRight, BookOpen, Github } from "lucide-react";
+import { ArrowUpRight, BookOpen, Clock, Github, Terminal } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { ProjectVisual } from "@/components/project-visual";
 
 export function ProjectCard({
   project,
   onOpenDetails,
+  onOpenLocalGuide,
 }: {
   project: Project;
   onOpenDetails: (project: Project) => void;
+  onOpenLocalGuide?: (project: Project) => void;
 }) {
   return (
     <article className="project-card">
@@ -38,15 +40,28 @@ export function ProjectCard({
           ))}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/10 pt-4">
-          <button
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 transition-colors hover:text-cyan-300 cursor-pointer"
-            onClick={() => onOpenDetails(project)}
-            type="button"
-          >
-            <BookOpen size={14} />
-            <span>Case Study</span>
-          </button>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 transition-colors hover:text-cyan-300 cursor-pointer"
+              onClick={() => onOpenDetails(project)}
+              type="button"
+            >
+              <BookOpen size={14} />
+              <span>Case Study</span>
+            </button>
+
+            {project.localRunGuide && onOpenLocalGuide && (
+              <button
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-white cursor-pointer"
+                onClick={() => onOpenLocalGuide(project)}
+                type="button"
+              >
+                <Terminal size={14} />
+                <span>Run Locally</span>
+              </button>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             {project.repositoryUrl ? (
@@ -69,7 +84,7 @@ export function ProjectCard({
               </span>
             )}
 
-            {project.demoUrl && (
+            {project.demoUrl ? (
               <a
                 aria-label={`View ${project.name} live demo`}
                 className="grid h-8 w-8 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-cyan-400/50 hover:text-cyan-300"
@@ -79,7 +94,15 @@ export function ProjectCard({
               >
                 <ArrowUpRight size={15} />
               </a>
-            )}
+            ) : project.localRunGuide ? (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-medium text-amber-200"
+                title="Public hosted demo pending cloud credentials; use Run Locally"
+              >
+                <Clock size={11} />
+                <span>Live Demo Pending</span>
+              </span>
+            ) : null}
           </div>
         </div>
       </div>

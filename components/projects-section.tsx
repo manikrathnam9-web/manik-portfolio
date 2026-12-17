@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { portfolio, type Project, type ProjectCategory } from "@/data/portfolio";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectModal } from "@/components/project-modal";
+import { RunLocallyModal } from "@/components/run-locally-modal";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -18,6 +19,7 @@ const filters: readonly ("All" | ProjectCategory)[] = [
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [localGuideProject, setLocalGuideProject] = useState<Project | null>(null);
 
   const projects = useMemo(
     () =>
@@ -59,12 +61,21 @@ export function ProjectsSection() {
       <div aria-live="polite" className="projects-grid">
         {projects.map((project, index) => (
           <Reveal className="flex" delay={(index % 3) * 75} key={project.id}>
-            <ProjectCard onOpenDetails={setSelectedProject} project={project} />
+            <ProjectCard
+              onOpenDetails={setSelectedProject}
+              onOpenLocalGuide={setLocalGuideProject}
+              project={project}
+            />
           </Reveal>
         ))}
       </div>
 
-      <ProjectModal onClose={() => setSelectedProject(null)} project={selectedProject} />
+      <ProjectModal
+        onClose={() => setSelectedProject(null)}
+        onOpenLocalGuide={setLocalGuideProject}
+        project={selectedProject}
+      />
+      <RunLocallyModal onClose={() => setLocalGuideProject(null)} project={localGuideProject} />
     </section>
   );
 }
