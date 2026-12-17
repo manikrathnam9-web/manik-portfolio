@@ -8,7 +8,7 @@ export function ProjectVisual({ type, number, highlight }: { type: Project["visu
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            type === "face" || type === "kprit" || type === "sky" || type === "f1"
+            type === "face" || type === "sky" || type === "f1"
               ? "radial-gradient(circle at 75% 25%, rgba(34, 211, 238, 0.2), transparent 60%), radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.16), transparent 60%)"
               : "radial-gradient(circle at 25% 25%, rgba(139, 92, 246, 0.22), transparent 60%), radial-gradient(circle at 80% 80%, rgba(34, 211, 238, 0.14), transparent 60%)",
         }}
@@ -46,22 +46,6 @@ export function ProjectVisual({ type, number, highlight }: { type: Project["visu
                 <span className="h-1.5 w-8 rounded-full bg-cyan-400/80" />
                 <span className="h-1.5 w-5 rounded-full bg-purple-400/70" />
               </div>
-            </div>
-          </div>
-        )}
-
-        {type === "kprit" && (
-          <div className="mx-auto flex w-full max-w-[270px] items-center justify-between gap-3 rounded-xl border border-cyan-400/25 bg-[#111827]/85 px-4 py-3 backdrop-blur-md">
-            <div className="space-y-1">
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">KPRIT Classroom AI</p>
-              <p className="text-xs font-semibold text-slate-100">Multi-Face + Multi-Cam</p>
-              <p className="text-[10px] text-slate-400">USB · IP · RTSP · 19-Table SQLite</p>
-            </div>
-            <div className="grid grid-cols-2 gap-1 rounded-lg border border-purple-400/30 bg-purple-500/10 p-1.5">
-              <span className="h-3.5 w-3.5 rounded border border-cyan-400/60 bg-cyan-400/15" />
-              <span className="h-3.5 w-3.5 rounded border border-cyan-400/60 bg-cyan-400/15" />
-              <span className="h-3.5 w-3.5 rounded border border-purple-400/60 bg-purple-400/15" />
-              <span className="h-3.5 w-3.5 rounded border border-cyan-400/60 bg-cyan-400/15" />
             </div>
           </div>
         )}

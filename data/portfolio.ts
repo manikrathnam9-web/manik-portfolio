@@ -17,7 +17,7 @@ export type Project = {
   demoUrl: string;
   demoNote?: string;
   repositoryUrl: string;
-  visualType: "face" | "kprit" | "churn" | "sky" | "f1" | "chief" | "fakenews";
+  visualType: "face" | "churn" | "sky" | "f1" | "chief" | "fakenews";
   highlight?: string;
 };
 
@@ -59,23 +59,39 @@ export const portfolio = {
     {
       id: "face-recognition-attendance",
       number: "01",
-      name: "AI-Powered Face Recognition Attendance System",
+      name: "Face Verification-Based Attendance Management System",
       category: "Computer Vision",
       description:
-        "Automated biometric attendance pipeline using InsightFace embeddings, real-time OpenCV video capture, and structured SQLite logging.",
+        "KPRIT Smart Classroom Attendance Management System powered by InsightFace multi-face recognition, multi-angle enrollment, classroom-bound cameras, RBAC portals, and Docker + Nginx HTTPS.",
       problem:
-        "Manual attendance tracking in classrooms and organizations is time-consuming, error-prone, and vulnerable to proxy entries.",
+        "Manual classroom roll-call and single-device attendance scripts do not scale across classrooms, lack cohort eligibility checks, and remain prone to proxy entries or duplicate records.",
       solution:
-        "Built a real-time face detection and recognition pipeline powered by InsightFace and OpenCV that extracts facial embeddings, matches identities against registered profiles, and records timestamped attendance in SQLite.",
+        "Upgraded into a multi-classroom KPRIT Smart Classroom platform using CPU-only InsightFace buffalo_l 512-D embeddings, multi-angle student enrollment, classroom-authorized camera streams (local webcam/USB + IP/RTSP protocol support), SQLite session uniqueness, faculty uncertain-match review, RBAC portals, and Docker + Nginx HTTPS.",
       features: [
-        "Real-time face detection and embedding extraction via InsightFace",
-        "Live webcam stream processing with OpenCV",
-        "Automated SQLite attendance logging with duplicate-entry prevention",
-        "Structured student/user enrollment and verification workflow",
+        "Real-time multi-face detection and 512-D InsightFace recognition (CPUExecutionProvider)",
+        "Multi-angle student enrollment (front, left, right, up, down) with quality and duplicate checks",
+        "Classroom-specific camera authorization and non-blocking multi-camera worker registry (USB webcam verified; IP/RTSP protocol supported)",
+        "Authoritative SQLite student database lookup with cohort-scoped session uniqueness",
+        "Classroom/session lifecycle with faculty review queue for uncertain matches and audited corrections",
+        "Admin, Faculty, Student, and Kiosk role-based access control with PBKDF2 authentication",
+        "Docker Compose + Nginx TLS/HTTPS deployment (locally runnable; campus CCTV hardware integration pending LAN access)",
       ],
-      technologies: ["Python", "InsightFace", "OpenCV", "SQLite"],
+      technologies: [
+        "Python",
+        "Streamlit",
+        "InsightFace",
+        "ONNX Runtime",
+        "OpenCV",
+        "SQLite",
+        "Pandas",
+        "NumPy",
+        "Docker",
+        "Nginx",
+        "HTTPS",
+      ],
       demoUrl: "",
-      repositoryUrl: "",
+      demoNote: "Locally runnable demonstration (Docker + Nginx HTTPS & native webcam; real campus CCTV access pending)",
+      repositoryUrl: "https://github.com/manikrathnam9-web/Face-Verification-Based-Attendance-Management-System",
       visualType: "face",
     },
     {
@@ -204,51 +220,6 @@ export const portfolio = {
       repositoryUrl: "",
       visualType: "fakenews",
       highlight: "92% Accuracy",
-    },
-    {
-      id: "kprit-smart-classroom-attendance",
-      number: "07",
-      name: "KPRIT Smart Classroom Attendance Management System",
-      category: "Computer Vision",
-      description:
-        "An intelligent, multi-classroom attendance automation platform using real-time facial recognition, multi-angle student enrollment, and authorized USB/IP/RTSP camera integration.",
-      problem:
-        "Manual classroom roll-call and single-device attendance tools do not scale cleanly across classrooms, lack cohort eligibility guards, and expose proxy or manual-entry errors.",
-      solution:
-        "Architected a CPU-only InsightFace buffalo_l multi-face recognition engine and universal USB/IP/RTSP/FFmpeg camera layer bound strictly to authorized classrooms, backed by a 19-table foreign-key SQLite schema, multi-angle enrollment, RBAC portals, and Docker/Nginx HTTPS deployment.",
-      features: [
-        "Real-time facial recognition using InsightFace",
-        "Multi-angle student face enrollment",
-        "Multi-face classroom detection",
-        "Universal camera source integration",
-        "Laptop, USB, IP and RTSP camera support",
-        "Classroom-specific camera authorization",
-        "Student database integration",
-        "Session-based attendance automation",
-        "Faculty review for uncertain matches",
-        "Admin, Faculty and Student portals",
-        "SQLite database with transaction-safe attendance",
-        "Docker deployment and HTTPS",
-        "Secure authentication and role-based access control",
-      ],
-      technologies: [
-        "Python",
-        "Streamlit",
-        "InsightFace",
-        "ONNX Runtime",
-        "OpenCV",
-        "SQLite",
-        "Pandas",
-        "NumPy",
-        "Docker",
-        "Nginx",
-        "HTTPS",
-      ],
-      demoUrl: "",
-      demoNote: "Locally runnable demonstration (Docker + Nginx HTTPS & native webcam mode)",
-      repositoryUrl: "https://github.com/manikrathnam9-web/Face-Verification-Based-Attendance-Management-System",
-      visualType: "kprit",
-      highlight: "Multi-Classroom · RBAC",
     },
   ] satisfies Project[],
   skills: [
