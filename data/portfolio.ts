@@ -15,8 +15,9 @@ export type Project = {
   features: string[];
   technologies: string[];
   demoUrl: string;
+  demoNote?: string;
   repositoryUrl: string;
-  visualType: "face" | "churn" | "sky" | "f1" | "chief" | "fakenews";
+  visualType: "face" | "kprit" | "churn" | "sky" | "f1" | "chief" | "fakenews";
   highlight?: string;
 };
 
@@ -203,6 +204,51 @@ export const portfolio = {
       repositoryUrl: "",
       visualType: "fakenews",
       highlight: "92% Accuracy",
+    },
+    {
+      id: "kprit-smart-classroom-attendance",
+      number: "07",
+      name: "KPRIT Smart Classroom Attendance Management System",
+      category: "Computer Vision",
+      description:
+        "An intelligent, multi-classroom attendance automation platform using real-time facial recognition, multi-angle student enrollment, and authorized USB/IP/RTSP camera integration.",
+      problem:
+        "Manual classroom roll-call and single-device attendance tools do not scale cleanly across classrooms, lack cohort eligibility guards, and expose proxy or manual-entry errors.",
+      solution:
+        "Architected a CPU-only InsightFace buffalo_l multi-face recognition engine and universal USB/IP/RTSP/FFmpeg camera layer bound strictly to authorized classrooms, backed by a 19-table foreign-key SQLite schema, multi-angle enrollment, RBAC portals, and Docker/Nginx HTTPS deployment.",
+      features: [
+        "Real-time facial recognition using InsightFace",
+        "Multi-angle student face enrollment",
+        "Multi-face classroom detection",
+        "Universal camera source integration",
+        "Laptop, USB, IP and RTSP camera support",
+        "Classroom-specific camera authorization",
+        "Student database integration",
+        "Session-based attendance automation",
+        "Faculty review for uncertain matches",
+        "Admin, Faculty and Student portals",
+        "SQLite database with transaction-safe attendance",
+        "Docker deployment and HTTPS",
+        "Secure authentication and role-based access control",
+      ],
+      technologies: [
+        "Python",
+        "Streamlit",
+        "InsightFace",
+        "ONNX Runtime",
+        "OpenCV",
+        "SQLite",
+        "Pandas",
+        "NumPy",
+        "Docker",
+        "Nginx",
+        "HTTPS",
+      ],
+      demoUrl: "",
+      demoNote: "Locally runnable demonstration (Docker + Nginx HTTPS & native webcam mode)",
+      repositoryUrl: "https://github.com/manikrathnam9-web/Face-Verification-Based-Attendance-Management-System",
+      visualType: "kprit",
+      highlight: "Multi-Classroom · RBAC",
     },
   ] satisfies Project[],
   skills: [

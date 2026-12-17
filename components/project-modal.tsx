@@ -113,12 +113,16 @@ export function ProjectModal({
             </span>
           )}
 
-          {project.demoUrl && (
+          {project.demoUrl ? (
             <a className="btn-secondary" href={project.demoUrl} rel="noreferrer" target="_blank">
               <span>Live Demo</span>
               <ArrowUpRight size={15} />
             </a>
-          )}
+          ) : project.demoNote ? (
+            <span className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-4 py-2.5 text-xs text-cyan-200">
+              <span>{project.demoNote}</span>
+            </span>
+          ) : null}
         </div>
       </div>
     </div>
