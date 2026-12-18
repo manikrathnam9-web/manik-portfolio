@@ -99,8 +99,8 @@ export const portfolio = {
         "Nginx",
         "HTTPS",
       ],
-      demoUrl: "",
-      demoNote: "Public Cloud Demo: Pending cloud hosting authorization (ready via render.yaml); use Run Locally for live webcam & RTSP execution.",
+      demoUrl: "https://kprit-smart-attendance-demo.onrender.com",
+      demoNote: "Public Cloud Demo (Read-Only Synthetic Sandbox on Render); use Run Locally for live webcam & RTSP execution.",
       localRunGuide: {
         prerequisites: [
           "Windows 10 / Windows 11 (64-bit) with Python 3.11 or 3.13 in PATH",
